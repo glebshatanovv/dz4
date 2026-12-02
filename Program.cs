@@ -2,24 +2,24 @@
 
 class Program
 {
-    static int Max(int a, int b)
+    static void Swap(ref int a, ref int b)
     {
-        if (a > b)
-            return a;
-        else
-            return b;
+        int temp = a;
+        a = b;
+        b = temp;
     }
 
     static void Main(string[] args)
     {
-        Console.WriteLine("Введите первое число: ");
-        int a1 = Convert.ToInt32(Console.ReadLine());
+        int x = 10;
+        int y = 20;
 
-        Console.WriteLine("Введите второе число: ");
-        int b = Convert.ToInt32(Console.ReadLine());
+        Console.WriteLine("До обмена:");
+        Console.WriteLine($"x = {x}, y = {y}");
 
-        int result = Max(a1, b);
+        Swap(ref x, ref y);
 
-        Console.WriteLine("Наибольшее число: " + result);
+        Console.WriteLine("После обмена:");
+        Console.WriteLine($"x = {x}, y = {y}");
     }
 }
