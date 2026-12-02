@@ -4,9 +4,9 @@ class Program
 {
     static void Swap(ref int a, ref int b)
     {
-        int temp = a;
+        int c = a;
         a = b;
-        b = temp;
+        b = c;
     }
 
     static void Main(string[] args)
