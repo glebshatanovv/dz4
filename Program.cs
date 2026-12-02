@@ -2,28 +2,16 @@
 
 class Program
 {
-    // Метод вычисления факториала
-    static bool Factorial(int n, out long result)
+    // Рекурсивный метод вычисления факториала
+    static long Factorial(int n)
     {
-        result = 1;
+        if (n < 0)
+            throw new ArgumentException("Число не может быть отрицательным.");
 
-        try
-        {
-            checked
-            {
-                for (int i = 1; i <= n; i++)
-                {
-                    result *= i;
-                }
-            }
+        if (n == 0 || n == 1)
+            return 1;
 
-            return true;
-        }
-        catch (OverflowException)
-        {
-            result = 0;
-            return false;
-        }
+        return n * Factorial(n - 1);
     }
 
     static void Main()
@@ -31,15 +19,12 @@ class Program
         Console.Write("Введите число: ");
         int n = int.Parse(Console.ReadLine());
 
-        if (n < 0)
+        try
         {
-            Console.WriteLine("Факториал отрицательного числа не определён.");
-        }
-        else if (Factorial(n, out long result))
-        {
+            long result = Factorial(n);
             Console.WriteLine($"Факториал числа {n} равен {result}");
         }
-        else
+        catch (OverflowException)
         {
             Console.WriteLine("Произошло переполнение!");
         }
