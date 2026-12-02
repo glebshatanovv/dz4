@@ -12,13 +12,13 @@ class Program
 
     static void Main(string[] args)
     {
-        Console.Write("Введите первое число: ");
-        int a = Convert.ToInt32(Console.ReadLine());
+        Console.WriteLine("Введите первое число: ");
+        int a1 = Convert.ToInt32(Console.ReadLine());
 
-        Console.Write("Введите второе число: ");
+        Console.WriteLine("Введите второе число: ");
         int b = Convert.ToInt32(Console.ReadLine());
 
-        int result = Max(a, b);
+        int result = Max(a1, b);
 
         Console.WriteLine("Наибольшее число: " + result);
     }
