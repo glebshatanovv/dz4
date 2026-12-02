@@ -2,24 +2,46 @@
 
 class Program
 {
-    static void Swap(ref int a, ref int b)
+    // Метод вычисления факториала
+    static bool Factorial(int n, out long result)
     {
-        int temp = a;
-        a = b;
-        b = temp;
+        result = 1;
+
+        try
+        {
+            checked
+            {
+                for (int i = 1; i <= n; i++)
+                {
+                    result *= i;
+                }
+            }
+
+            return true;
+        }
+        catch (OverflowException)
+        {
+            result = 0;
+            return false;
+        }
     }
 
-    static void Main(string[] args)
+    static void Main()
     {
-        int x = 10;
-        int y = 20;
+        Console.Write("Введите число: ");
+        int n = int.Parse(Console.ReadLine());
 
-        Console.WriteLine("До обмена:");
-        Console.WriteLine($"x = {x}, y = {y}");
-
-        Swap(ref x, ref y);
-
-        Console.WriteLine("После обмена:");
-        Console.WriteLine($"x = {x}, y = {y}");
+        if (n < 0)
+        {
+            Console.WriteLine("Факториал отрицательного числа не определён.");
+        }
+        else if (Factorial(n, out long result))
+        {
+            Console.WriteLine($"Факториал числа {n} равен {result}");
+        }
+        else
+        {
+            Console.WriteLine("Произошло переполнение!");
+        }
     }
 }
