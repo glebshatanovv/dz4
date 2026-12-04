@@ -2,34 +2,49 @@
 
 class Program
 {
+    static int Calculate(int[] mas, ref int product, out double average)
+    {
+        int sum = 0;
+        product = 1;
+
+        for (int i = 0; i < mas.Length; i++)
+        {
+            sum += mas[i];
+            product *= mas[i];
+        }
+
+        average = (double)sum / mas.Length;
+
+        return sum;
+    }
+
+    static int Calculate(params int[] mas)
+    {
+        int sum = 0;
+
+        foreach (int x in mas)
+        {
+            sum += x;
+        }
+
+        return sum;
+    }
+
     static void Main()
     {
-        Random rand = new Random();
-        int[] mas = new int[20];
+        int product = 1;
+        double average;
 
-        for (int i = 0; i < 20; i++)
-        {
-            mas[i] = rand.Next(1, 100);
-        }
+        int sum = Calculate(
+            new int[] { 2, 3, 4, 5 },
+            ref product,
+            out average
+        );
 
-        Console.WriteLine("Исходный массив:");
-        for (int i = 0; i < 20; i++)
-        {
-            Console.WriteLine(mas[i] + " ");
-        }
+        Console.WriteLine("Сумма элементов: " + sum);
+        Console.WriteLine("Произведение элементов: " + product);
+        Console.WriteLine("Среднее арифметическое: " + average);
 
-        Console.WriteLine("\nВведите два номера элементов (от 0 до 19):");
-        int a = int.Parse(Console.ReadLine());
-        int b = int.Parse(Console.ReadLine());
-
-        int temp = mas[a];
-        mas[a] = mas[b];
-        mas[b] = temp;
-
-        Console.WriteLine("Массив после обмена:");
-        for (int i = 0; i < 20; i++)
-        {
-            Console.Write(mas[i] + " ");
-        }
+        Console.WriteLine("Сумма через params: " + Calculate(2, 3, 4, 5));
     }
 }
