@@ -1,67 +1,87 @@
 ﻿
 using System;
-using System.Threading;
+
+enum Grumpiness
+{
+    Low,
+    Medium,
+    High,
+    VeryHigh
+}
+
+struct Ded
+{
+    public string Name;
+    public Grumpiness Level;
+    public string[] Phrases;
+    public int Bruises;
+
+    // Конструктор
+    public Ded(string name, Grumpiness level, string[] phrases)
+    {
+        Name = name;
+        Level = level;
+        Phrases = phrases;
+        Bruises = 0;
+    }
+
+    public int CheckWords(Ded ded, params string[] badWords)
+    {
+        int count = 0;
+
+        foreach (string phrase in ded.Phrases)
+        {
+            foreach (string word in badWords)
+            {
+                if (phrase.Contains(word))
+                {
+                    count++;
+                }
+            }
+        }
+
+        ded.Bruises += count;
+        return count;
+    }
+}
 
 class Program
 {
     static void Main()
     {
-        while (true)
+        Ded[] grandfathers =
         {
-            Console.Write("Введите число (или exit / закрыть): ");
-            string input = Console.ReadLine();
+            new Ded("Иван", Grumpiness.Low,
+                new string[] { "Проститутки!", "Гады!" }),
 
-            if (input.ToLower() == "exit" || input.ToLower() == "закрыть")
-            {
-                break;
-            }
+            new Ded("Пётр", Grumpiness.Medium,
+                new string[] { "Гады!", "Чёрт!", "Бездельники!" }),
 
-            if (!int.TryParse(input, out int number))
-            {
-                throw new FormatException("Вы ввели не число!");
-            }
+            new Ded("Семён", Grumpiness.High,
+                new string[] { "Чёрт!", "Дураки!", "Гады!", "Проститутки!" }),
 
-            // Проверка диапазона
-            if (number < 0 || number > 9)
-            {
-                Console.BackgroundColor = ConsoleColor.Red;
-                Console.Clear();
+            new Ded("Алексей", Grumpiness.VeryHigh,
+                new string[] { "Гады!", "Чёрт!", "Бездельники!", "Дураки!", "Проститутки!" }),
 
-                Console.WriteLine("ОШИБКА! Число должно быть от 0 до 9.");
-
-                Thread.Sleep(3000);
-
-                Console.ResetColor();
-                Console.Clear();
-            }
-            else
-            {
-                // Рисование цифры
-                string[] digits = GetDigit(number);
-
-                foreach (string line in digits)
-                {
-                    Console.WriteLine(line);
-                }
-            }
-        }
-    }
-
-    static string[] GetDigit(int number)
-    {
-        string[][] digits =
-        {
-            new string[] { " ### ", "#   #", "#   #", "#   #", " ### " },
-            new string[] { "  #  ", " ##  ", "  #  ", "  #  ", " ### " },
-            new string[] { " ### ", "#   #", "   # ", "  #  ", "#####" },
-            new string[] { "#### ", "    #", " ### ", "    #", "#### " },
-            new string[] { "#   #", "#   #", "#####", "    #", "    #" },
-            new string[] { "#####", "#    ", "#### ", "    #", "#### " },
-            new string[] { " ### ", "#    ", "#### ", "#   #", " ### " },
-            new string[] { "#####", "    #", "   # ", "  #  ", " #   " },
-            new string[] { " ### ", "#   #", " ### ", "#   #", " ### " },
-            new string[] { " ### ", "#   #", " ####", "    #", " ### " }
+            new Ded("Николай", Grumpiness.Low,
+                new string[] { "Эх!", "Опять!", "Ну и дела!" })
         };
-        return digits[number];
+
+        string[] badWords = { "Проститутки", "Гады", "Дураки" };
+
+        for (int i = 0; i < grandfathers.Length; i++)
+        {
+            int bruises = grandfathers[i].CheckWords(
+                grandfathers[i],
+                badWords
+            );
+
+            grandfathers[i].Bruises = bruises;
+
+            Console.WriteLine("Дед: " + grandfathers[i].Name);
+            Console.WriteLine("Ворчливость: " + grandfathers[i].Level);
+            Console.WriteLine("Количество фингалов: " + bruises);
+            Console.WriteLine();
+        }
     }
 }
