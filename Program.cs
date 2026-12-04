@@ -1,31 +1,21 @@
 ﻿using System;
-
 class Program
 {
-    static int NOD(int a, int b)
+    static int Fibonacci(int n)
     {
-        while (b != 0)
+        if (n == 1 || n == 2)
         {
-            int temp = b;
-            b = a % b;
-            a = temp;
+            return 1;
         }
-        return a;
-    }
-    static int NOD(int a, int b, int c)
-    {
-        return NOD(NOD(a, b), c);
+
+        return Fibonacci(n - 1) + Fibonacci(n - 2);
     }
 
     static void Main()
     {
-        Console.Write("Введите первое число: ");
-        int a = int.Parse(Console.ReadLine());
-        Console.Write("Введите второе число: ");
-        int b = int.Parse(Console.ReadLine());
-        Console.Write("Введите третье число: ");
-        int c = int.Parse(Console.ReadLine());
-        Console.WriteLine("НОД двух чисел: " + NOD(a, b));
-        Console.WriteLine("НОД трех чисел: " + NOD(a, b, c));
+        Console.Write("Введите номер числа Фибоначчи: ");
+        int n = int.Parse(Console.ReadLine());
+
+        Console.WriteLine("Число Фибоначчи: " + Fibonacci(n));
     }
 }
