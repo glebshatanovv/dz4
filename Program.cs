@@ -1,50 +1,67 @@
-﻿using System;
+﻿
+using System;
+using System.Threading;
 
 class Program
 {
-    static int Calculate(int[] mas, ref int product, out double average)
-    {
-        int sum = 0;
-        product = 1;
-
-        for (int i = 0; i < mas.Length; i++)
-        {
-            sum += mas[i];
-            product *= mas[i];
-        }
-
-        average = (double)sum / mas.Length;
-
-        return sum;
-    }
-
-    static int Calculate(params int[] mas)
-    {
-        int sum = 0;
-
-        foreach (int x in mas)
-        {
-            sum += x;
-        }
-
-        return sum;
-    }
-
     static void Main()
     {
-        int product = 1;
-        double average;
+        while (true)
+        {
+            Console.Write("Введите число (или exit / закрыть): ");
+            string input = Console.ReadLine();
 
-        int sum = Calculate(
-            new int[] { 2, 3, 4, 5 },
-            ref product,
-            out average
-        );
+            if (input.ToLower() == "exit" || input.ToLower() == "закрыть")
+            {
+                break;
+            }
 
-        Console.WriteLine("Сумма элементов: " + sum);
-        Console.WriteLine("Произведение элементов: " + product);
-        Console.WriteLine("Среднее арифметическое: " + average);
+            if (!int.TryParse(input, out int number))
+            {
+                throw new FormatException("Вы ввели не число!");
+            }
 
-        Console.WriteLine("Сумма через params: " + Calculate(2, 3, 4, 5));
+            // Проверка диапазона
+            if (number < 0 || number > 9)
+            {
+                Console.BackgroundColor = ConsoleColor.Red;
+                Console.Clear();
+
+                Console.WriteLine("ОШИБКА! Число должно быть от 0 до 9.");
+
+                Thread.Sleep(3000);
+
+                Console.ResetColor();
+                Console.Clear();
+            }
+            else
+            {
+                // Рисование цифры
+                string[] digits = GetDigit(number);
+
+                foreach (string line in digits)
+                {
+                    Console.WriteLine(line);
+                }
+            }
+        }
+    }
+
+    static string[] GetDigit(int number)
+    {
+        string[][] digits =
+        {
+            new string[] { " ### ", "#   #", "#   #", "#   #", " ### " },
+            new string[] { "  #  ", " ##  ", "  #  ", "  #  ", " ### " },
+            new string[] { " ### ", "#   #", "   # ", "  #  ", "#####" },
+            new string[] { "#### ", "    #", " ### ", "    #", "#### " },
+            new string[] { "#   #", "#   #", "#####", "    #", "    #" },
+            new string[] { "#####", "#    ", "#### ", "    #", "#### " },
+            new string[] { " ### ", "#    ", "#### ", "#   #", " ### " },
+            new string[] { "#####", "    #", "   # ", "  #  ", " #   " },
+            new string[] { " ### ", "#   #", " ### ", "#   #", " ### " },
+            new string[] { " ### ", "#   #", " ####", "    #", " ### " }
+        };
+        return digits[number];
     }
 }
